@@ -1,3 +1,4 @@
+import { CARD_BY_ID } from './cards'
 import { createClassicGame, nextRound, relaunchTurn, resolveFlash, resolveTurn, revealTurn, type Resolution } from './classic'
 import { chronoTranquille, createTranquilleGame, drawTranquille, failTranquille, succeedTranquille } from './tranquille'
 import type { ClassicGame, Game, Mode, Player, Settings, TranquilleGame } from './types'
@@ -122,6 +123,21 @@ export function saveState(state: AppState, storage: Storage = localStorage): voi
   }
 }
 
+/**
+ * Une sauvegarde faite avec une ancienne version peut référencer des cartes qui n'existent plus :
+ * on les retire du paquet restant (un nouveau paquet est constitué quand il est vide).
+ */
+export function sanitizeGame(game: Game): Game {
+  return {
+    ...game,
+    deck: {
+      ...game.deck,
+      drawPile: game.deck.drawPile.filter((id) => CARD_BY_ID.has(id)),
+      usedThemes: game.deck.usedThemes.filter((id) => CARD_BY_ID.has(id)),
+    },
+  }
+}
+
 export function loadState(storage: Storage = localStorage): AppState {
   try {
     const raw = storage.getItem(STORAGE_KEY)
@@ -130,7 +146,7 @@ export function loadState(storage: Storage = localStorage): AppState {
     return {
       ...initialState,
       screen: data.game && data.screen === 'game' ? 'game' : data.screen === 'setup' ? 'setup' : 'home',
-      game: data.game ?? null,
+      game: data.game ? sanitizeGame(data.game) : null,
       settings: { ...initialState.settings, ...data.settings },
       lastSetup: data.lastSetup ?? null,
     }

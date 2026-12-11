@@ -50,7 +50,7 @@ async function reveal(user: ReturnType<typeof userEvent.setup>) {
 
 beforeEach(() => {
   // Graine fixe : le tirage des cartes est reproductible d'une exécution à l'autre
-  vi.spyOn(Math, 'random').mockReturnValue(0.42)
+  vi.spyOn(Math, 'random').mockReturnValue(0.1)
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 })
 

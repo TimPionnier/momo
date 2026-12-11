@@ -16,12 +16,12 @@ describe('variante tranquille', () => {
 
   it('réussite : le tour passe au voisin de gauche, les cartes s’accumulent', () => {
     let g = createTranquilleGame(makePlayers(3), 2)
-    g = withNext(g, 'blue-F-1', 'red-D')
+    g = withNext(g, 'blue-F-1', 'red-D-1')
     g = succeedTranquille(drawTranquille(g))
     expect(g.current).toBe(1)
     expect(g.phase).toBe('draw')
     g = drawTranquille(g)
-    expect(g.stack.map((c) => c.id)).toEqual(['blue-F-1', 'red-D'])
+    expect(g.stack.map((c) => c.id)).toEqual(['blue-F-1', 'red-D-1'])
   })
 
   it('échec : le joueur ramasse la pile et son voisin repart de zéro', () => {

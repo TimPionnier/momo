@@ -55,6 +55,17 @@ describe('sauvegarde localStorage', () => {
     expect(loaded.history).toEqual([])
   })
 
+  it('nettoie une ancienne sauvegarde qui référence des cartes disparues', () => {
+    const s = started()
+    const game = s.game!
+    const old = { ...game, deck: { ...game.deck, drawPile: ['red-D', 'english-5', ...game.deck.drawPile] } }
+    saveState({ ...s, game: old })
+    const loaded = loadState()
+    expect(loaded.game?.deck.drawPile).toEqual(game.deck.drawPile)
+    // la partie restaurée peut continuer sans erreur
+    expect(reducer(loaded, { type: 'REVEAL' }).game).not.toBe(loaded.game)
+  })
+
   it('retombe sur l’état initial si la sauvegarde est absente ou corrompue', () => {
     expect(loadState()).toEqual(initialState)
     localStorage.setItem(STORAGE_KEY, '{oops')

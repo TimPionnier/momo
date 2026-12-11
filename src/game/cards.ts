@@ -149,13 +149,25 @@ export const THEMES: ReadonlyArray<readonly [string, string]> = [
   ['Mot de la Bretagne', '🥞'],
 ]
 
-/** Lettres bleues (obligatoires) : chaque lettre, avec un doublon pour les plus courantes */
-export const BLUE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
-export const BLUE_DOUBLES = 'AEIORSTNLU'.split('')
-/** Lettres rouges (interdites) : lettres fréquentes, sinon la contrainte serait triviale */
-export const RED_LETTERS = 'ABCDEFGHILMNOPRSTUV'.split('')
+/*
+ * Composition calquée sur le jeu physique : une boîte de 120 cartes, majoritairement des lettres.
+ * Aucune répartition officielle n'est publiée ; repères utilisés :
+ * - 120 cartes au total (fiche produit) ;
+ * - la variante tranquille s'arrête à la 2ᵉ carte Flash et une critique parle « des deux drapeaux
+ *   britanniques » → 2 exemplaires de chaque carte spéciale ;
+ * - les thèmes ne sont qu'un type de contrainte parmi d'autres → environ un quart du paquet.
+ * Paquet joué : 48 bleues + 36 rouges + 30 thèmes + 6 spéciales = 120 cartes (70 % de lettres).
+ */
 
-export const SPECIAL_COUNTS = { english: 6, inversion: 5, flash: 6 } as const
+/**
+ * Lettres bleues (obligatoires), une entrée par carte : chaque lettre une fois, les lettres courantes
+ * en double, E / A / S en triple (les bleues identiques se cumulent : « falafel »).
+ */
+export const BLUE_POOL = ('ABCDEFGHIJKLMNOPQRSTUVWXYZ' + 'EAISNRTOLUDCMPGBFHV' + 'EAS').split('')
+/** Lettres rouges (interdites) : seulement des lettres fréquentes, sinon la contrainte serait triviale. */
+export const RED_POOL = ('ABCDEFGHILMNOPRSTUV' + 'EAISNRTOLUCMPDGBF').split('')
+
+export const SPECIAL_COUNTS = { english: 2, inversion: 2, flash: 2 } as const
 
 function slug(s: string): string {
   return s
@@ -168,9 +180,13 @@ function slug(s: string): string {
 
 function buildCards(): Card[] {
   const cards: Card[] = []
-  for (const l of BLUE_LETTERS) cards.push({ id: `blue-${l}-1`, kind: 'blue', letter: l })
-  for (const l of BLUE_DOUBLES) cards.push({ id: `blue-${l}-2`, kind: 'blue', letter: l })
-  for (const l of RED_LETTERS) cards.push({ id: `red-${l}`, kind: 'red', letter: l })
+  const copies: Record<string, number> = {}
+  const pushLetter = (kind: 'blue' | 'red', l: string) => {
+    const n = (copies[kind + l] = (copies[kind + l] ?? 0) + 1)
+    cards.push({ id: `${kind}-${l}-${n}`, kind, letter: l })
+  }
+  for (const l of BLUE_POOL) pushLetter('blue', l)
+  for (const l of RED_POOL) pushLetter('red', l)
   for (const [theme, emoji] of THEMES) cards.push({ id: `theme-${slug(theme)}`, kind: 'theme', theme, emoji })
   for (let i = 1; i <= SPECIAL_COUNTS.english; i++) cards.push({ id: `english-${i}`, kind: 'english' })
   for (let i = 1; i <= SPECIAL_COUNTS.inversion; i++) cards.push({ id: `inversion-${i}`, kind: 'inversion' })

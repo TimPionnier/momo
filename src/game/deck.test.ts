@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ALL_CARDS } from './cards'
+import { ALL_CARDS, getCard } from './cards'
 import { buildDeck, drawCards, THEMES_PER_DECK } from './deck'
 import { createRng, shuffle } from './rng'
 
@@ -24,6 +24,18 @@ describe('paquet', () => {
     expect(new Set(deck.drawPile).size).toBe(deck.drawPile.length)
     const themes = deck.drawPile.filter((id) => id.startsWith('theme-'))
     expect(themes).toHaveLength(THEMES_PER_DECK)
+  })
+
+  it('reproduit la boîte : 120 cartes, 70 % de lettres', () => {
+    const deck = buildDeck(createRng(5))
+    const count = (kind: string) => deck.drawPile.filter((id) => getCard(id).kind === kind).length
+    expect(deck.drawPile).toHaveLength(120)
+    expect(count('blue')).toBe(48)
+    expect(count('red')).toBe(36)
+    expect(count('theme')).toBe(30)
+    expect(count('flash')).toBe(2)
+    expect(count('english')).toBe(2)
+    expect(count('inversion')).toBe(2)
   })
 
   it('tire sans remise : jamais deux fois la même carte tant que le paquet n’est pas épuisé', () => {

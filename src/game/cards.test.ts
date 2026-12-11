@@ -26,11 +26,11 @@ describe('base de cartes', () => {
     for (const c of ALL_CARDS.filter((c) => c.kind === 'blue' || c.kind === 'red')) {
       expect(c.letter).toMatch(/^[A-Z]$/)
     }
-    expect(ALL_CARDS.filter((c) => c.kind === 'blue' && c.letter === 'E')).toHaveLength(2)
+    expect(ALL_CARDS.filter((c) => c.kind === 'blue' && c.letter === 'E')).toHaveLength(3)
   })
 
   it('retrouve une carte par id et rejette un id inconnu', () => {
-    expect(getCard('red-D').letter).toBe('D')
+    expect(getCard('red-D-1').letter).toBe('D')
     expect(() => getCard('nope')).toThrow()
   })
 })
