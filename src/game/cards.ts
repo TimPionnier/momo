@@ -155,17 +155,17 @@ export const THEMES: ReadonlyArray<readonly [string, string]> = [
  * - 120 cartes au total (fiche produit) ;
  * - la variante tranquille s'arrête à la 2ᵉ carte Flash et une critique parle « des deux drapeaux
  *   britanniques » → 2 exemplaires de chaque carte spéciale ;
- * - les thèmes ne sont qu'un type de contrainte parmi d'autres → environ un quart du paquet.
- * Paquet joué : 48 bleues + 36 rouges + 30 thèmes + 6 spéciales = 120 cartes (70 % de lettres).
+ * - les thèmes ne sont qu'un type de contrainte parmi d'autres → 20 cartes par paquet.
+ * Paquet joué : 54 bleues + 40 rouges + 20 thèmes + 6 spéciales = 120 cartes (78 % de lettres).
  */
 
 /**
  * Lettres bleues (obligatoires), une entrée par carte : chaque lettre une fois, les lettres courantes
- * en double, E / A / S en triple (les bleues identiques se cumulent : « falafel »).
+ * en double, les 9 plus fréquentes en triple (les bleues identiques se cumulent : « falafel »).
  */
-export const BLUE_POOL = ('ABCDEFGHIJKLMNOPQRSTUVWXYZ' + 'EAISNRTOLUDCMPGBFHV' + 'EAS').split('')
+export const BLUE_POOL = ('ABCDEFGHIJKLMNOPQRSTUVWXYZ' + 'EAISNRTOLUDCMPGBFHV' + 'EASIRTNOU').split('')
 /** Lettres rouges (interdites) : seulement des lettres fréquentes, sinon la contrainte serait triviale. */
-export const RED_POOL = ('ABCDEFGHILMNOPRSTUV' + 'EAISNRTOLUCMPDGBF').split('')
+export const RED_POOL = ('ABCDEFGHILMNOPRSTUV' + 'EAISNRTOLUCMPDGBF' + 'EASR').split('')
 
 export const SPECIAL_COUNTS = { english: 2, inversion: 2, flash: 2 } as const
 

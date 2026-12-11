@@ -26,13 +26,13 @@ describe('paquet', () => {
     expect(themes).toHaveLength(THEMES_PER_DECK)
   })
 
-  it('reproduit la boîte : 120 cartes, 70 % de lettres', () => {
+  it('reproduit la boîte : 120 cartes, 78 % de lettres', () => {
     const deck = buildDeck(createRng(5))
     const count = (kind: string) => deck.drawPile.filter((id) => getCard(id).kind === kind).length
     expect(deck.drawPile).toHaveLength(120)
-    expect(count('blue')).toBe(48)
-    expect(count('red')).toBe(36)
-    expect(count('theme')).toBe(30)
+    expect(count('blue')).toBe(54)
+    expect(count('red')).toBe(40)
+    expect(count('theme')).toBe(20)
     expect(count('flash')).toBe(2)
     expect(count('english')).toBe(2)
     expect(count('inversion')).toBe(2)

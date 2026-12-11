@@ -2,8 +2,8 @@ import { ALL_CARDS, getCard } from './cards'
 import { shuffle, type Rng } from './rng'
 import type { Card, DeckState } from './types'
 
-/** Cartes thème par paquet : 48 bleues + 36 rouges + 6 spéciales + 30 thèmes = 120 cartes, comme la boîte. */
-export const THEMES_PER_DECK = 30
+/** Cartes thème par paquet : 54 bleues + 40 rouges + 6 spéciales + 20 thèmes = 120 cartes, comme la boîte. */
+export const THEMES_PER_DECK = 20
 
 const NON_THEME_IDS = ALL_CARDS.filter((c) => c.kind !== 'theme').map((c) => c.id)
 const THEME_IDS = ALL_CARDS.filter((c) => c.kind === 'theme').map((c) => c.id)
